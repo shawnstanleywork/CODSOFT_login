@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shawn's Sign Up Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="container">
+        <div class="signup-form">
+            <div class="progress-bar">
+                <div class="progress" id="formProgress"></div>
+                <div class="steps">
+                    <div class="step active">1</div>
+                    <div class="step">2</div>
+                    <div class="step">3</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Basic Details -->
+            <div class="form-step" id="step1">
+                <h2>Create Account</h2>
+                <p class="subtitle">Start your journey with us</p>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Email address" required>
+                    <input type="password" id="password" placeholder="Create password" required>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Password strength</span>
+                    </div>
+                </div>
+                <button class="next-btn" onclick="nextStep(1)">Continue</button>
+                <div class="form-footer">
+                    <p>Already have an account? <a href="login.html">Sign in</a></p>
+                </div>
+            </div>
+
+            <!-- Step 2: Personalization -->
+            <div class="form-step hidden" id="step2">
+                <h2>Personalize Your Experience</h2>
+                <p class="subtitle">Tell us about yourself</p>
+                <div class="input-group">
+                    <input type="text" id="fullName" placeholder="Full name" required>
+                    <div class="avatar-upload">
+                        <label for="avatar">
+                            <div class="avatar-placeholder">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjAgMkMyOS45NDEgMiAzOCAxMC4wNTkgMzggMjBDMzggMjkuOTQxIDI5Ljk0MSAzOCAyMCAzOEMxMC4wNTkgMzggMiAyOS45NDEgMiAyMEMyIDEwLjA1OSAxMC4wNTkgMiAyMCAyWk0yMCA2QzE2LjY4NjMgNiAxNCA4LjY4NjI5IDE0IDEyQzE0IDE1LjMxMzcgMTYuNjg2MyAxOCAyMCAxOEMyMy4zMTM3IDE4IDI2IDE1LjMxMzcgMjYgMTJDMjYgOC42ODYyOSAyMy4zMTM3IDYgMjAgNlpNMjAgMzRDMjQuNDEgMzQgMjguMzE5IDMyLjE2NCAzMC45IDI5LjE0QzI4LjgxOSAyNi4xNjQgMjQuOTEgMjQgMjAuNSAyNEMxNi4wOSAyNCAxMi4xODEgMjYuMTY0IDEwLjEgMjkuMTRDMTIuNjgxIDMyLjE2NCAxNi41OSAzNCAyMCAzNFoiIGZpbGw9IiNDQ0NDQ0MiLz48L3N2Zz4=" alt="Avatar placeholder">
+                            </div>
+                            <span>Add profile photo</span>
+                        </label>
+                        <input type="file" id="avatar" accept="image/*" hidden>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="back-btn" onclick="prevStep(2)">Back</button>
+                    <button class="next-btn" onclick="nextStep(2)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Confirmation -->
+            <div class="form-step hidden" id="step3">
+                <h2>Almost Done!</h2>
+                <p class="subtitle">Verify your account</p>
+                <div class="input-group">
+                    <div class="verification-code">
+                        <input type="text" maxlength="1" class="code-input" data-index="1">
+                        <input type="text" maxlength="1" class="code-input" data-index="2">
+                        <input type="text" maxlength="1" class="code-input" data-index="3">
+                        <input type="text" maxlength="1" class="code-input" data-index="4">
+                    </div>
+                    <p class="verification-text">We've sent a verification code to your email</p>
+                </div>
+                <div class="button-group">
+                    <button class="back-btn" onclick="prevStep(3)">Back</button>
+                    <button class="submit-btn" onclick="submitForm()">Complete Setup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
